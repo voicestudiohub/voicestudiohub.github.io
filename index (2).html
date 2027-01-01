@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>SunoReader: free reader and helper for blind and low vision Android users</title>
+<meta name="description" content="SunoReader is a free Android app that reads PDFs, printed pages, photos and the text in front of your camera aloud. Built screen-reader first for blind and low vision users. Download it from this page.">
+<meta property="og:title" content="SunoReader">
+<meta property="og:description" content="A free, screen-reader-first reader and helper for Android. Download it from this page.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #ffffff;
+    --paper: #000000;
+    --panel: #101010;
+    --gold: #ffd966;
+    --link: #a8d8ff;
+    --link-visited: #d8c2ff;
+    --rule: #5a5a5a;
+  }
+  html {
+    background-color: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 42rem;
+    padding: 1.5rem 1rem 3rem;
+    overflow-wrap: break-word;
+  }
+  h1, h2 {
+    color: var(--ink);
+    line-height: 1.2;
+    margin: 2.25rem 0 0.85rem;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    font-size: 2.4rem;
+    margin-top: 0.5rem;
+  }
+  h2 {
+    font-size: 1.7rem;
+    border-top: 2px solid var(--rule);
+    padding-top: 1.5rem;
+  }
+  p, li {
+    max-width: 40rem;
+  }
+  p {
+    margin: 0 0 1rem;
+  }
+  ul, ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.75rem;
+  }
+  li {
+    margin-bottom: 0.9rem;
+  }
+  ul.reasons li::marker {
+    color: var(--gold);
+  }
+  strong {
+    color: var(--ink);
+  }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  a:visited {
+    color: var(--link-visited);
+  }
+  a:hover, a:active {
+    color: var(--ink);
+    background-color: #232323;
+  }
+  a:focus-visible, a:focus {
+    outline: 4px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .lead {
+    font-size: 1.45rem;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--gold);
+    color: #000000;
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    position: absolute;
+  }
+  .box {
+    background-color: var(--panel);
+    border: 3px solid var(--gold);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .box p:last-child {
+    margin-bottom: 0;
+  }
+  .download-link {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid var(--link);
+    background-color: #000000;
+    text-decoration: underline;
+    overflow-wrap: break-word;
+  }
+  .download-link:visited {
+    color: var(--link-visited);
+    border-color: var(--link-visited);
+  }
+  .download-link:hover, .download-link:active {
+    background-color: #1f1f1f;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .share-button {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #000000;
+    background-color: var(--gold);
+    border: 3px solid var(--gold);
+    padding: 0.8rem 1.1rem;
+    margin: 0.25rem 0 0;
+    cursor: pointer;
+  }
+  .share-button:hover, .share-button:active {
+    background-color: #ffeaa6;
+    border-color: #ffeaa6;
+  }
+  .share-button:focus-visible, .share-button:focus {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .share-status {
+    font-weight: 700;
+    margin: 0.9rem 0 0;
+    min-height: 1.65rem;
+  }
+  .share-url {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 1.1rem;
+    padding: 0.7rem;
+    margin-top: 0.75rem;
+    color: var(--ink);
+    background-color: #000000;
+    border: 2px solid var(--rule);
+  }
+  .share-url:focus-visible, .share-url:focus {
+    outline: 4px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .share-url[hidden] {
+    display: none;
+  }
+  @media (max-width: 24em) {
+    .box {
+      padding: 0.75rem;
+    }
+    .download-link {
+      padding: 0.7rem 0.6rem;
+    }
+    .share-button {
+      padding: 0.7rem 0.8rem;
+    }
+  }
+  footer {
+    border-top: 2px solid var(--rule);
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    font-size: 1.05rem;
+  }
+</style>
+<script data-goatcounter="https://voicestudiohub.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header>
+  <h1>SunoReader</h1>
+  <p class="lead">🎊 SunoReader is available now. It is free, for everyone, in every country.</p>
+  <p>My name is Saifulla. I use a screen reader every day, so I built the app I wanted: a phone that reads the world to you, instead of you having to ask someone else.</p>
+  <p><a href="#download">Go straight to the download</a></p>
+</header>
+
+<main id="main">
+
+  <section aria-labelledby="what">
+    <h2 id="what">📖 What is SunoReader?</h2>
+    <p>Point your phone at a PDF, a printed page, a photo, or the writing in front of you. SunoReader reads it aloud. You do not have to ask anyone, and reading works with no internet.</p>
+    <p>It is a free Android app for blind and low vision users. It is made for a screen reader from the first screen, and it works with TalkBack, Jieshuo, or any other. There is no account and no sign in. Nothing costs money, and nothing about you is collected.</p>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">✨ Why you will love it</h2>
+    <ul class="reasons">
+      <li>✅ Live Describe: it names what is in front of you as you move, lanes and hazards first. It runs on the phone, with no internet.</li>
+      <li>✅ Navigation: the nearest places, with the distance and the side they are on, and a route to a saved place in your own maps app.</li>
+      <li>✅ Train: the nearest station, the trains between two stations, and the running status of a train.</li>
+      <li>✅ It reads PDFs, scanned pages, photos and the text in front of the camera aloud.</li>
+      <li>✅ It reads Indian rupee notes aloud, and tells you when a note is too dark or too close.</li>
+      <li>✅ No picture ever leaves your phone. There is no account, no ad, and nothing is collected.</li>
+      <li>✅ It is made for TalkBack and Jieshuo, runs on Android 7 and newer, and speaks with the engine already on your phone.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="download">
+    <h2 id="download">📲 Download</h2>
+    <div class="box">
+      <p><a class="download-link" href="https://github.com/voicestudiohub/voicestudiohub-releases/releases/download/v1.1-build236/SunoReader-1.1-236.apk">Download SunoReader 1.1 for Android, APK, about 47 MB</a></p>
+      <p>Free: no ads, no account, no sign in, nothing to pay, and nothing collected about you. SunoReader runs on Android 7 and newer.</p>
+    </div>
+    <p>Android will warn you that this app is not from the Play Store. That is expected. Allow installs from this source when it asks, then open the downloaded file and tap Install. The app is signed by its developer, not by Google.</p>
+  </section>
+
+  <section aria-labelledby="made">
+    <h2 id="made">Why it exists, and how it was made</h2>
+    <p>The app was built for one person first. The person testing it is blind, and every change was tried on his own phones, with his screen reader. The work began in December 2026 and ran into 1 January 2027: 236 numbered builds. When a fault came in, a new build went out the same day.</p>
+    <p>The aim is a phone that reads the world to a blind person without asking anyone for help, and keeps working when the internet does not: on a train, in a village, or with mobile data switched off.</p>
+    <p>The app is written in Kotlin with Jetpack Compose. It runs on Android 7 and newer, and it is one app of about 46 MB, with no add-ons.</p>
+    <p>Text recognition from the camera and from scanned pages uses Google ML Kit's on-device recognisers. Kannada printed pages use the open-source Tesseract engine, with its model inside the app.</p>
+    <p>PDF text comes from PDFBox-Android. A page that holds only a picture is recognised from that picture using Android's own renderer.</p>
+    <p>Speech uses the engine already on your phone, so nothing that is spoken leaves the phone.</p>
+    <p>Live Describe runs two TensorFlow Lite models inside the app. One names 601 everyday objects. The other turns the view into a sentence.</p>
+    <p>Everything that matters works with no internet: reading, scanning, Live Reading, Live Describe, the currency reader, and train times. Two parts do need a connection: the place search in Navigation, and the weather line.</p>
+    <p>There are no accounts and no sign in. There are no ads and no analytics. Nothing is uploaded.</p>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">Help and feedback</h2>
+    <p>If something does not work, or you want to ask for a change, write to us by email.</p>
+    <p><a href="mailto:s62759572@gmail.com">s62759572@gmail.com</a></p>
+  </section>
+
+  <section aria-labelledby="share">
+    <h2 id="share">Share it</h2>
+    <p>If you know someone who is blind or has low vision, share this page with them. It costs you nothing.</p>
+    <p>You deserve a phone that speaks to you, not one that waits for someone else's help.</p>
+    <p><button type="button" class="share-button" id="share-button">Share this page</button></p>
+    <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+    <input class="share-url" type="text" id="share-url" aria-label="Page link" value="https://voicestudiohub.github.io/" readonly hidden>
+  </section>
+
+</main>
+
+<footer>
+  <p>SunoReader. This page was last updated on 2 January 2027. You can share the link to this page with anyone.</p>
+</footer>
+
+<script>
+(function () {
+  var pageUrl = "https://voicestudiohub.github.io/";
+  var button = document.getElementById("share-button");
+  var status = document.getElementById("share-status");
+  var field = document.getElementById("share-url");
+
+  if (!button || !status) {
+    return;
+  }
+
+  function say(message) {
+    status.textContent = message;
+  }
+
+  function copyOldWay() {
+    if (!field) {
+      say("The link could not be copied. It is " + pageUrl);
+      return;
+    }
+    field.hidden = false;
+    field.focus();
+    field.select();
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    if (copied) {
+      say("Link copied");
+    } else {
+      say("The link is in the box below. Select it and copy it.");
+    }
+  }
+
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pageUrl).then(function () {
+        say("Link copied");
+      }, copyOldWay);
+      return;
+    }
+    copyOldWay();
+  }
+
+  button.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({
+        title: "SunoReader",
+        text: "SunoReader, a free screen-reader-first reader and helper for Android.",
+        url: pageUrl
+      }).then(function () {
+        say("Shared");
+      }, function (error) {
+        if (error && error.name === "AbortError") {
+          say("Sharing cancelled");
+        } else {
+          copyLink();
+        }
+      });
+      return;
+    }
+    copyLink();
+  });
+})();
+</script>
+</body>
+</html>
