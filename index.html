@@ -140,12 +140,60 @@
     color: var(--ink);
     border-color: var(--ink);
   }
+  .share-button {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #000000;
+    background-color: var(--gold);
+    border: 3px solid var(--gold);
+    padding: 0.8rem 1.1rem;
+    margin: 0.25rem 0 0;
+    cursor: pointer;
+  }
+  .share-button:hover, .share-button:active {
+    background-color: #ffeaa6;
+    border-color: #ffeaa6;
+  }
+  .share-button:focus-visible, .share-button:focus {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .share-status {
+    font-weight: 700;
+    margin: 0.9rem 0 0;
+    min-height: 1.65rem;
+  }
+  .share-url {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 1.1rem;
+    padding: 0.7rem;
+    margin-top: 0.75rem;
+    color: var(--ink);
+    background-color: #000000;
+    border: 2px solid var(--rule);
+  }
+  .share-url:focus-visible, .share-url:focus {
+    outline: 4px solid var(--gold);
+    outline-offset: 3px;
+  }
   @media (max-width: 24em) {
     .box {
       padding: 0.75rem;
     }
     .download-link {
       padding: 0.7rem 0.6rem;
+    }
+    .share-button {
+      padding: 0.7rem 0.8rem;
     }
   }
   footer {
@@ -163,8 +211,8 @@
 
 <header>
   <h1>SunoReader</h1>
-  <p class="lead">🎊 Friends, SunoReader is live, and it is free for everyone, in every country.</p>
-  <p>My name is Saifulla. I work with a screen reader every day, so I built the app I wanted: a phone that reads the world to you instead of you asking someone else.</p>
+  <p class="lead">🎊 SunoReader is available now. It is free, for everyone, in every country.</p>
+  <p>My name is Saifulla. I use a screen reader every day, so I built the app I wanted: a phone that reads the world to you, instead of you having to ask someone else.</p>
   <p><a href="#download">Go straight to the download</a></p>
 </header>
 
@@ -172,20 +220,20 @@
 
   <section aria-labelledby="what">
     <h2 id="what">📖 What is SunoReader?</h2>
-    <p>Point your phone at a PDF, a printed page, a photo, or the writing in front of you. It reads it aloud. No asking, no waiting, no internet needed for reading.</p>
-    <p>It is a free Android app for blind and low vision users, made for a screen reader from the very first screen: TalkBack, Jieshuo, or any other. There is no account, no sign in, nothing to pay, and nothing about you is collected.</p>
+    <p>Point your phone at a PDF, a printed page, a photo, or the writing in front of you. SunoReader reads it aloud. You do not have to ask anyone, and reading works with no internet.</p>
+    <p>It is a free Android app for blind and low vision users. It is made for a screen reader from the first screen, and it works with TalkBack, Jieshuo, or any other. There is no account and no sign in. Nothing costs money, and nothing about you is collected.</p>
   </section>
 
   <section aria-labelledby="why">
     <h2 id="why">✨ Why you will love it</h2>
     <ul class="reasons">
-      <li>✅ Live Describe: names what is in front of you as you move, lanes and hazards first, on the phone, without internet</li>
-      <li>✅ Navigation: the nearest places with distance and which side they are on, and a route to a saved place in your own maps app</li>
-      <li>✅ Train: the nearest station, trains between two stations, and train status</li>
-      <li>✅ Reads PDFs, scanned pages, photos and camera text aloud</li>
-      <li>✅ Reads Indian rupee notes aloud, and tells you when the note is too dark or too close</li>
-      <li>✅ No picture ever leaves your phone: no account, no ads, nothing collected</li>
-      <li>✅ Made for TalkBack and Jieshuo, runs on Android 7 and newer, and uses the speech engine you already have</li>
+      <li>✅ Live Describe: it names what is in front of you as you move, lanes and hazards first. It runs on the phone, with no internet.</li>
+      <li>✅ Navigation: the nearest places, with the distance and the side they are on, and a route to a saved place in your own maps app.</li>
+      <li>✅ Train: the nearest station, the trains between two stations, and the running status of a train.</li>
+      <li>✅ It reads PDFs, scanned pages, photos and the text in front of the camera aloud.</li>
+      <li>✅ It reads Indian rupee notes aloud, and tells you when a note is too dark or too close.</li>
+      <li>✅ No picture ever leaves your phone. There is no account, no ad, and nothing is collected.</li>
+      <li>✅ It is made for TalkBack and Jieshuo, runs on Android 7 and newer, and speaks with the engine already on your phone.</li>
     </ul>
   </section>
 
@@ -198,16 +246,106 @@
     <p>Android will warn you that this app is not from the Play Store. That is expected. Allow installs from this source when it asks, then open the downloaded file and tap Install. The app is signed by its developer, not by Google.</p>
   </section>
 
+  <section aria-labelledby="made">
+    <h2 id="made">Why it exists, and how it was made</h2>
+    <p>The app was built for one person first. The person testing it is blind, and every change was tried on his own phones, with his screen reader. The work began in December 2026 and ran into 1 January 2027: 236 numbered builds. When a fault came in, a new build went out the same day.</p>
+    <p>The aim is a phone that reads the world to a blind person without asking anyone for help, and keeps working when the internet does not: on a train, in a village, or with mobile data switched off.</p>
+    <p>The app is written in Kotlin with Jetpack Compose. It runs on Android 7 and newer, and it is one app of about 46 MB, with no add-ons.</p>
+    <p>Text recognition from the camera and from scanned pages uses Google ML Kit's on-device recognisers. Kannada printed pages use the open-source Tesseract engine, with its model inside the app.</p>
+    <p>PDF text comes from PDFBox-Android. A page that holds only a picture is recognised from that picture using Android's own renderer.</p>
+    <p>Speech uses the engine already on your phone, so nothing that is spoken leaves the phone.</p>
+    <p>Live Describe runs two TensorFlow Lite models inside the app. One names 601 everyday objects. The other turns the view into a sentence.</p>
+    <p>Everything that matters works with no internet: reading, scanning, Live Reading, Live Describe, the currency reader, and train times. Two parts do need a connection: the place search in Navigation, and the weather line.</p>
+    <p>There are no accounts and no sign in. There are no ads and no analytics. Nothing is uploaded.</p>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">Help and feedback</h2>
+    <p>If something does not work, or you want to ask for a change, write to us by email.</p>
+    <p><a href="mailto:s62759572@gmail.com">s62759572@gmail.com</a></p>
+  </section>
+
   <section aria-labelledby="share">
     <h2 id="share">Share it</h2>
-    <p>Please share this page with your blind friends and family. It costs you nothing, and it can change their whole day.</p>
-    <p>Blind or low vision, you deserve a phone that speaks to you, not one that waits for someone's help. Try it today.</p>
+    <p>If you know someone who is blind or has low vision, share this page with them. It costs you nothing.</p>
+    <p>You deserve a phone that speaks to you, not one that waits for someone else's help.</p>
+    <p><button type="button" class="share-button" id="share-button">Share this page</button></p>
+    <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+    <input class="share-url" type="text" id="share-url" aria-label="Page link" value="https://voicestudiohub.github.io/" readonly hidden>
   </section>
 
 </main>
 
 <footer>
-  <p>SunoReader. This page was last updated on 1 January 2027. You can share the link to this page with anyone.</p>
+  <p>SunoReader. This page was last updated on 2 January 2027. You can share the link to this page with anyone.</p>
 </footer>
+
+<script>
+(function () {
+  var pageUrl = "https://voicestudiohub.github.io/";
+  var button = document.getElementById("share-button");
+  var status = document.getElementById("share-status");
+  var field = document.getElementById("share-url");
+
+  if (!button || !status) {
+    return;
+  }
+
+  function say(message) {
+    status.textContent = message;
+  }
+
+  function copyOldWay() {
+    if (!field) {
+      say("The link could not be copied. It is " + pageUrl);
+      return;
+    }
+    field.hidden = false;
+    field.focus();
+    field.select();
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    if (copied) {
+      say("Link copied");
+    } else {
+      say("The link is in the box below. Select it and copy it.");
+    }
+  }
+
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pageUrl).then(function () {
+        say("Link copied");
+      }, copyOldWay);
+      return;
+    }
+    copyOldWay();
+  }
+
+  button.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({
+        title: "SunoReader",
+        text: "SunoReader, a free screen-reader-first reader and helper for Android.",
+        url: pageUrl
+      }).then(function () {
+        say("Shared");
+      }, function (error) {
+        if (error && error.name === "AbortError") {
+          say("Sharing cancelled");
+        } else {
+          copyLink();
+        }
+      });
+      return;
+    }
+    copyLink();
+  });
+})();
+</script>
 </body>
 </html>
